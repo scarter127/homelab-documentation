@@ -24,9 +24,13 @@ Once hardware upgrades were complete, I installed and configured Proxmox Virtual
 - Configured the network gateway and DNS.
 - Accessed the Proxmox web interface from a separate device.
 
+![Proxmox Dashboard](screenshots/proxmox-dashboard.png)
+
 ## Virtualization ##
 
 Created a Debian Linux virtual machine to begin learning Linux administration and virtualization.
+
+![Linux VM](screenshots/linux-vm.png)
 
 ## Skills Demonstrated ##
 
