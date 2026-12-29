@@ -1,106 +1,125 @@
-# Windows File Server and Access Management
+# Windows Server File Server
 
 ## Overview
 
-This project documents the configuration of a Windows file server within my home lab.
+Configured a centralized Windows file server using Windows Server 2025 and Active Directory Domain Services.
 
-The environment simulates a restaurant business with multiple departments, each requiring controlled access to shared files and resources.
+The file server provides departmental shared storage with role-based access control using Microsoft's AGDLP security group model.
 
-The objective was to implement centralized file access management using Active Directory security groups, NTFS permissions, share permissions, and Access-Based Enumeration.
+**Mapped Network Drive:**
+- Drive Letter: `S:`
+- Display Name: `Restaurant Shared Drive`
+- Share: `\\DC01\Shares`
 
-## Environment
+## Shared Folder Structure
 
-| Component | Configuration |
+The following departmental folders were created:
+
+```text
+C:\Shares
+├── Accounting
+├── FrontOfHouse
+├── Kitchen
+├── Management
+└── Public
+```
+
+Each department has access to its designated folder, while the Public folder is available to all employees.
+
+## Security Group Architecture
+
+Implemented the AGDLP model:
+
+1. **Accounts:** Individual employee accounts.
+2. **Global Groups:** Employees organized by department or job function.
+3. **Domain Local Groups:** Receive permissions to shared folders.
+4. **Permissions:** NTFS permissions assigned to Domain Local Groups.
+
+### Global Security Groups
+
+| Group | Purpose |
 |---|---|
-| Domain Controller | DC01 |
-| Operating System | Windows Server 2025 |
-| Domain | ad.home.test |
-| Directory Service | Active Directory |
-| File Access Management | NTFS and SMB Share Permissions |
+| GG_Accounting | Accounting employees |
+| GG_AllEmployees | All employees |
+| GG_Bartenders | Bartending staff |
+| GG_Carryout | Carryout staff |
+| GG_Cooks | Kitchen staff |
+| GG_Expo | Expo staff |
+| GG_FoodRunners | Food runners |
+| GG_Managers | Management staff |
+| GG_Ownership | Ownership |
+| GG_WaitStaff | Wait staff |
 
-## Departmental File Structure
+### Domain Local Access Groups
 
-Shared folders were organized according to business departments and employee responsibilities.
+| Domain Local Group | Global Group Membership |
+|---|---|
+| DL_Kitchen_Modify | GG_Cooks, GG_Expo, GG_FoodRunners, GG_Managers |
+| DL_FrontOfHouse_Modify | GG_Bartenders, GG_Carryout, GG_FoodRunners, GG_Managers, GG_WaitStaff |
+| DL_Accounting_Modify | GG_Accounting |
+| DL_Management_Modify | GG_Managers |
+| DL_AllShares_Modify | GG_Ownership |
 
-The following departmental shares were configured:
+## Share Permissions
 
-- Accounting
-- Front of House
-- Kitchen
-- Management
-- Public
+Configured permissions on the parent network share:
 
-This structure allows employees to access the resources required for their job responsibilities without exposing unrelated departmental information.
+| Security Group | Share Permission |
+|---|---|
+| GG_AllEmployees | Change and Read |
+| DL_AllShares_Modify | Modify |
 
-## Active Directory Security Groups
+Share permissions provide the initial access boundary. NTFS permissions further restrict access to individual departmental folders.
 
-Security groups were used to centralize permission management rather than assigning permissions directly to individual employee accounts.
+## NTFS Permissions
 
-The lab uses the AGDLP security group model:
+Configured NTFS permissions to control access at the folder level.
 
-- **A**ccounts
-- **G**lobal Groups
-- **D**omain **L**ocal Groups
-- **P**ermissions
+- Departmental Domain Local Groups receive Modify permissions on their respective folders.
+- DL_AllShares_Modify receives Modify permissions on the parent `C:\Shares` directory.
+- Parent directory permissions apply to the folder, subfolders, and files through inheritance.
+- Permission inheritance is enabled.
+- Ownership receives access across departmental folders through DL_AllShares_Modify rather than individual department group memberships.
 
-Global security groups organize employees based on their departments and responsibilities. Domain Local security groups are used to assign permissions to shared resources.
+## Access Validation
 
-The Ownership account was also configured with access across all departmental shares.
+Tested permissions using individual employee accounts from a Windows 11 workstation.
 
-## Share Permissions and NTFS Permissions
+| Account | Expected and Verified Access |
+|---|---|
+| Owner | All folders |
+| Manager | Kitchen, FrontOfHouse, Management, Public |
+| Bartender | FrontOfHouse, Public |
+| Carryout | FrontOfHouse, Public |
+| Wait Staff | FrontOfHouse, Public |
+| Food Runner | Kitchen, FrontOfHouse, Public |
+| Expo | Kitchen, Public |
+| Cook | Kitchen, Public |
+| Accounting | Accounting, Public |
 
-Both SMB share permissions and NTFS permissions were configured to control access to shared resources.
+### Permission Testing
 
-- Share permissions control access over the network.
-- NTFS permissions control access at the file system level.
-- Effective network access is determined by the combined restrictions of both permission layers.
-
-Permission inheritance was configured to allow appropriate access to propagate through the departmental folder structure.
-
-## Access-Based Enumeration
-
-Access-Based Enumeration (ABE) was enabled on the departmental file shares.
-
-ABE prevents users from seeing files and folders they do not have permission to access when browsing shared resources.
-
-This provides a cleaner and more secure experience for employees accessing departmental files.
-
-## Drive Mapping
-
-The departmental file shares were made accessible through a mapped network drive on the windows 11 domain-joined workstation.
-
-| Drive | Name | Purpose |
-|---|---|---|
-| S: | Restaurant Shared Drive | Centralized access to departmental shared folders |
-
-The network drive was successfully mapped and tested using domain employee accounts.
-
-Access was verified using different employee profiles to confirm that users could only access authorized departmental resources.
-
-## Access Testing and Verification
-
-The following tests were performed:
-
-| Account | Expected Access | Result |
-|---|---|---|
-| Owner | All departmental folders | Successful |
-| Cook | Kitchen and Public | Successful |
-| Wait Staff | Front of House and Public | Successful |
-| Food Runner | Front of House, Kitchen, Public | Successful |
-| Manager | Front of House, Kitchen, Management, Public | Successful |
-
-Testing confirmed that users could access their authorized departmental resources while unrelated folders remained hidden.
-
-The Owner account successfully accessed all departmental folders, while the Cook account was restricted to Kitchen and Public.
+- Confirmed employees could access their designated departmental folders.
+- Confirmed unauthorized departmental folders were inaccessible.
+- Verified Managers could not access Accounting.
+- Verified Ownership could access Accounting.
+- Confirmed employees could access the Public folder.
+- Tested actual folder access rather than relying solely on group membership.
 
 ## Skills Demonstrated
 
-- Windows Server file services administration.
-- SMB shared folder configuration.
-- NTFS permission management.
-- Active Directory security group management.
-- AGDLP security group implementation.
-- Access-Based Enumeration configuration.
-- Permission inheritance.
-- Network drive mapping.
-- User access testing and troubleshooting.
+- Windows Server 2025 administration
+- Active Directory security group management
+- AGDLP security group implementation
+- SMB network share configuration
+- NTFS permissions and inheritance
+- Role-based access control
+- Network drive mapping
+- Windows 11 domain workstation administration
+- User access validation and troubleshooting
+
+## Project Outcome
+
+Implemented a centralized file-sharing environment with department-based access controls.
+
+The configuration separates employee identity, group membership, and resource permissions, making access easier to manage as employees join, leave, or change departments.
