@@ -24,6 +24,10 @@ C:\Shares
 └── Public
 ```
 
+![Shared folder structure](screenshots/AD-file-structure.png)
+
+*Departmental folders hosted under the central Shares directory.*
+
 Each department has access to its designated folder, while the Public folder is available to all employees.
 
 ## Security Group Architecture
@@ -69,6 +73,10 @@ Configured permissions on the parent network share:
 | GG_AllEmployees | Change and Read |
 | DL_AllShares_Modify | Modify |
 
+![SMB share permissions](screenshots/AD-share-permissions.png)
+
+*Share-level permissions establish the initial access boundary for the network share.*
+
 Share permissions provide the initial access boundary. NTFS permissions further restrict access to individual departmental folders.
 
 ## NTFS Permissions
@@ -80,6 +88,10 @@ Configured NTFS permissions to control access at the folder level.
 - Parent directory permissions apply to the folder, subfolders, and files through inheritance.
 - Permission inheritance is enabled.
 - Ownership receives access across departmental folders through DL_AllShares_Modify rather than individual department group memberships.
+
+![Kitchen folder NTFS permissions](screenshots/AD-kitchen-nfts.png)
+
+*NTFS permissions for the Kitchen folder, assigned through the appropriate domain local access group.*
 
 ## Access Validation
 
