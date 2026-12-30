@@ -61,6 +61,10 @@ ad.home.test
     └── Access Groups
 ```
 
+![Active Directory organizational unit structure](screenshots/AD-OU-structure.png)
+
+*Organizational units separating employee departments, devices, and security groups.*
+
 ### Employee Accounts
 
 Employee accounts are organized into department-specific OUs.
@@ -68,6 +72,10 @@ Employee accounts are organized into department-specific OUs.
 This structure makes it easier to locate and manage accounts based on job responsibilities. It also provides a foundation for applying policies to specific groups of users in the future.
 
 Ownership is represented through a security group rather than a separate employee OU. The owner's individual user account remains in the appropriate employee OU and is a member of `GG_Ownership`.
+
+![Employee accounts](screenshots/AD-employee-accounts.png)
+
+*Employee user accounts organized for centralized administration.*
 
 ### Security Groups
 
@@ -90,11 +98,19 @@ Examples include:
 - `GG_WaitStaff`
 - `GG_AllEmployees`
 
+![Global security groups](screenshots/AD-global-groups.png)
+
+*Global groups represent employee departments and roles.*
+
 **Domain Local Groups**
 
 Domain local groups are used to assign permissions to shared resources.
 
 Rather than assigning folder permissions directly to individual users, global groups are nested inside domain local groups. The domain local groups are then assigned the appropriate resource permissions.
+
+![Access groups](screenshots/AD-access-groups.png)
+
+*Domain local access groups used to assign permissions to shared resources.*
 
 This follows the AGDLP model:
 
