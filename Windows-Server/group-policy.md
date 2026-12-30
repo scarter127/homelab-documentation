@@ -95,6 +95,26 @@ Deployment and verification included:
 
 The removable-disk restrictions are configured in the GPO but have not yet been tested with a physical USB storage device.
 
+![Group Policy configuration overview](screenshots/AD-gp.png)
+
+*Group Policy configuration captured during setup of the workstation baseline.*
+
+![Additional Group Policy setting](screenshots/AD-gp-1.png)
+
+*Additional view of the workstation baseline policy configuration.*
+
+![Additional Group Policy setting](screenshots/AD-gp-2.png)
+
+*Additional view of the workstation baseline policy configuration.*
+
+![Additional Group Policy setting](screenshots/AD-gp-3.png)
+
+*Additional view of the workstation baseline policy configuration.*
+
+![Additional Group Policy setting](screenshots/AD-gp-4.png)
+
+*Additional view of the workstation baseline policy configuration.*
+
 ## Skills Demonstrated
 
 - Group Policy Object creation and configuration
