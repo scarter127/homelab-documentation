@@ -4,9 +4,9 @@
 
 This project documents the deployment and configuration of Active Directory Domain Services (AD DS) within my home lab.
 
-The environment simulates a small business network, using a restaurant as the basis for its domain structure, employee accounts, organizational units, and security groups.
+The environment simulates a small restaurant business. Active Directory provides centralized identity management for employee accounts, computer objects, and security groups.
 
-The objective is to gain practical experience with centralized identity management, domain administration, and access control.
+The objective is to gain practical experience with domain administration, organizational unit design, user management, and access control.
 
 ## Environment
 
@@ -17,6 +17,7 @@ The objective is to gain practical experience with centralized identity manageme
 | Domain Name | ad.home.test |
 | Directory Service | Active Directory Domain Services |
 | DNS | Windows Server DNS |
+| Hypervisor | Proxmox VE 9.3 |
 
 ## Domain Controller Configuration
 
@@ -33,47 +34,105 @@ Initial configuration included:
 
 ## Active Directory Structure
 
-The domain was designed to represent a restaurant business with separate organizational units (OUs) for different employee departments.
+The domain uses organizational units (OUs) to organize employee accounts, computers, and security groups.
 
-The OU structure provides a way to organize employee accounts and manage resources based on job responsibilities.
+The structure separates employee departments from computer objects and security groups.
 
-### Employee Department OUs
+### OU Layout
 
-The following organizational units were created:
+```text
+ad.home.test
+├── Employees
+│   ├── Accounting
+│   ├── Bartenders
+│   ├── Carryout
+│   ├── Cooks
+│   ├── EXPO
+│   ├── Food Runners
+│   ├── Managers
+│   └── Wait Staff
+├── Devices
+│   ├── Servers
+│   └── Workstations
+│       ├── Office
+│       └── POS
+└── Security Groups
+    ├── Global Groups
+    └── Access Groups
+```
 
-- Ownership
-- Accounting
-- Wait Staff
-- Carryout Staff
-- Bartenders
-- Food Runners
-- EXPO
-- Cooks
-- Managers
+### Employee Accounts
+
+Employee accounts are organized into department-specific OUs.
+
+This structure makes it easier to locate and manage accounts based on job responsibilities. It also provides a foundation for applying policies to specific groups of users in the future.
+
+Ownership is represented through a security group rather than a separate employee OU. The owner's individual user account remains in the appropriate employee OU and is a member of `GG_Ownership`.
 
 ### Security Groups
 
-Security groups were created to organize permissions and simplify resource access management.
+Security groups are organized into two categories:
 
-An additional `Access Groups` OU was created under the Security Groups organizational structure to help organize groups used for resource permissions.
+**Global Groups**
+
+Global security groups represent employee roles and departments. User accounts are added to the appropriate groups based on their responsibilities.
+
+Examples include:
+
+- `GG_Accounting`
+- `GG_Bartenders`
+- `GG_Carryout`
+- `GG_Cooks`
+- `GG_Expo`
+- `GG_FoodRunners`
+- `GG_Managers`
+- `GG_Ownership`
+- `GG_WaitStaff`
+- `GG_AllEmployees`
+
+**Domain Local Groups**
+
+Domain local groups are used to assign permissions to shared resources.
+
+Rather than assigning folder permissions directly to individual users, global groups are nested inside domain local groups. The domain local groups are then assigned the appropriate resource permissions.
+
+This follows the AGDLP model:
+
+- **A**ccounts are members of
+- **G**lobal groups, which are members of
+- **D**omain **L**ocal groups, which receive
+- **P**ermissions
+
+This approach simplifies permission management as employees join, leave, or change departments.
+
+## DNS and Domain Verification
+
+Windows Server DNS was configured as part of the domain controller deployment.
+
+Name resolution was tested using `nslookup` to verify that the domain controller could be resolved by its domain name.
+
+The Windows 11 client was also joined to the `ad.home.test` domain, confirming that the client could participate in the Active Directory environment.
 
 ## Verification and Testing
 
 The following items have been configured and tested:
 
 - Active Directory domain successfully created.
-- Domain Controller successfully promoted.
+- Domain controller successfully promoted.
 - DNS name resolution tested.
-- Organizational Units created.
+- Organizational units created.
 - Employee user accounts created.
-- Security groups created.
+- Global and domain local security groups created.
+- Group nesting configured for resource access.
+- Windows 11 client joined to the domain.
 
 ## Skills Demonstrated
 
-- Windows Server 2025 administration.
-- Active Directory Domain Services deployment.
-- Domain Controller configuration.
-- DNS configuration and troubleshooting.
-- Organizational Unit design.
-- User and security group management.
-- Centralized identity management.
+- Windows Server 2025 administration
+- Active Directory Domain Services deployment
+- Domain controller configuration
+- DNS configuration and troubleshooting
+- Organizational Unit design
+- User and security group management
+- AGDLP group nesting
+- Centralized identity and access management
