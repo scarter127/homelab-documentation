@@ -46,6 +46,14 @@ Connected the workstation to the Windows Server file share:
 
 Tested access using different employee accounts to verify that folder visibility and permissions matched each user's department and role.
 
+![Owner account mapped drive](screenshots/Owner-mapped-drive.png)
+
+*Owner account showing the Restaurant Shared Drive and its available departmental folders.*
+
+![Cook account mapped drive](screenshots/Cook-mapped-drive.png)
+
+*Cook account showing access limited to the Kitchen and Public folders.*
+
 ## Group Policy
 
 Applied the `GPO - Workstation Baseline` policy through the Workstations OU.
@@ -55,6 +63,10 @@ Verified policy application using:
 `gpresult /r /scope computer`
 
 Confirmed key security settings, including Windows Defender Firewall, Microsoft Defender real-time protection, and User Account Control.
+
+![POS01 Group Policy verification](screenshots/POS01-gp.png)
+
+*POS01 showing the workstation Group Policy verification result.*
 
 ## Skills Demonstrated
 
