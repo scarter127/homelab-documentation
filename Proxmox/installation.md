@@ -28,7 +28,13 @@ Proxmox provides the platform for running and managing multiple virtual machines
 - Accessed the Proxmox web interface from a separate computer.
 - Configured virtual networking to support the home LAN and internal lab environment.
 
-![Proxmox Dashboard](screenshots/proxmox-dashboard.png)
+![Proxmox dashboard showing the virtual environment](screenshots/proxmox-dashboard.png)
+
+*Proxmox web interface and virtual environment overview.*
+
+![Proxmox node summary](screenshots/proxmox-node-summary.png)
+
+*Node summary showing the host's resource and system information.*
 
 ## Virtual Networking
 
@@ -38,6 +44,10 @@ Configured two Proxmox network bridges:
 - `vmbr1`: Provides an internal network for lab virtual machines.
 
 This setup allows the lab to use both the existing home network and a separate internal network for domain services and client testing.
+
+![Proxmox network bridges](screenshots/proxmox-network-bridges.png)
+
+*Virtual bridge configuration used to separate the home LAN and internal lab network.*
 
 ## Virtual Machines
 
@@ -50,6 +60,8 @@ The Proxmox host currently runs several virtual machines:
 | POS01 | Windows 11 | Domain-joined client and employee access testing |
 
 ![Linux VM](screenshots/linux-vm.png)
+
+*Debian virtual machine running in the Proxmox environment.*
 
 ## Skills Demonstrated
 
