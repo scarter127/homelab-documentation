@@ -32,6 +32,7 @@ The documentation focuses on the configuration decisions, implementation steps, 
 | Folder | Contents |
 |---|---|
 | [Proxmox](Proxmox/) | Hypervisor installation and virtual machine deployment |
+| [Azure](Azure/) | Azure infrastructure, Windows Server domain services, Microsoft Entra ID, and hybrid identity synchronization |
 | [Windows Server](Windows-Server/) | Active Directory, DNS, file services, security groups, and Group Policy |
 | [Windows Client](Windows-Client/) | Windows 11 deployment, domain integration, and workstation configuration |
 | [Networking](Networking/) | Virtual network design, IP configuration, DNS, and connectivity |
@@ -64,6 +65,20 @@ The documentation focuses on the configuration decisions, implementation steps, 
 - Configured Windows Defender Firewall, Microsoft Defender Antivirus, UAC, inactivity locking, and removable-storage restrictions.
 - Ran Group Policy updates and verified that the workstation baseline was applied.
 - Verified key security settings on the Windows client.
+
+## Azure Hybrid Identity Lab
+
+Built a separate hybrid identity environment in Microsoft Azure using Windows Server 2025, Active Directory Domain Services, Microsoft Entra ID, and Microsoft Entra Cloud Sync.
+
+- Deployed an Azure virtual machine and configured its virtual network, subnet, and network security group.
+- Promoted the Windows Server VM to a domain controller for the `cloudlab.test` domain.
+- Installed and configured the Microsoft Entra provisioning agent and scoped Cloud Sync to a dedicated organizational unit.
+- Successfully synchronized a test user from Active Directory to Microsoft Entra ID.
+- Validated Password Hash Synchronization by changing the test user's password in Active Directory and signing in to Microsoft 365.
+
+Detailed configuration and validation notes are available in [Azure Hybrid Identity Lab](Azure/README.md).
+
+**Note:** This is a separate environment from the Proxmox lab. The Proxmox domain is `ad.home.test`; the Azure domain is `cloudlab.test`.
 
 ## Current Project Status
 
