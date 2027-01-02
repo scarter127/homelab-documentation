@@ -56,6 +56,20 @@ The resource group's metadata location is East US 2, while the virtual machine a
 
 The network security group includes a Remote Desktop Protocol (RDP) inbound rule restricted to the administrator's home public IP address. The VM's public IP is not included in this documentation.
 
+### Infrastructure screenshots
+
+**Azure resource group**
+
+![Azure resource group overview](screenshots/azure-resource-group.png)
+
+**Virtual machine configuration**
+
+![Azure virtual machine overview](screenshots/azure-virtual-machine.png)
+
+**Virtual network configuration**
+
+![Azure virtual network overview](screenshots/azure-virtual-network.png)
+
 ## Active Directory Domain Services
 
 Active Directory Domain Services was installed on `AZ-DC01`, and the server was promoted to a domain controller for a new forest.
@@ -71,6 +85,16 @@ Active Directory Domain Services was installed on `AZ-DC01`, and the server was 
 An alternative User Principal Name (UPN) suffix matching the tenant's initial Microsoft Entra domain was added in Active Directory Domains and Trusts. This allowed the test account to use an Entra-compatible sign-in name.
 
 The `CloudSync-Users` organizational unit (OU) was created as the synchronization scope. The test account Charles Kelly (`ckelly`) was placed in this OU.
+
+### Active Directory screenshots
+
+**Domain and organizational unit structure**
+
+![Active Directory domain and OU structure](screenshots/ad-cloudlab-OUs.png)
+
+**Alternative UPN suffix**
+
+![Alternative UPN suffix configuration](screenshots/ad-upn-suffix.png)
 
 ## Microsoft Entra ID and Cloud Sync
 
@@ -97,6 +121,16 @@ The Entra tenant contains both cloud-only accounts and an account synchronized f
 
 The Cloud Sync Administrator is a dedicated cloud account used to configure the provisioning agent and Cloud Sync. It is separate from the synchronized employee test account.
 
+### Microsoft Entra screenshots
+
+**Entra ID user list**
+
+![Microsoft Entra ID users](screenshots/entra-users.png)
+
+**Cloud Sync configuration status**
+
+![Microsoft Entra Cloud Sync configuration](screenshots/entra-cloud-sync.png)
+
 ## Validation and Testing
 
 The Cloud Sync provisioning log for Charles Kelly showed success at all three stages:
@@ -104,6 +138,10 @@ The Cloud Sync provisioning log for Charles Kelly showed success at all three st
 1. **Import User from Active Directory** — the user was imported from the connected directory.
 2. **Determine if User is in scope** — the user passed the configured OU scope.
 3. **Provision User in Microsoft Entra ID** — the user was successfully updated in Entra ID.
+
+**Provisioning log**
+
+![Successful Cloud Sync provisioning log](screenshots/entra-provisioning-log.png)
 
 Password Hash Synchronization was then validated by resetting Charles Kelly's password in Active Directory and successfully signing in to Microsoft 365 using the synchronized account and new password.
 
@@ -143,7 +181,6 @@ This confirms that the lab successfully provisioned the user and that password h
 - [ ] Create and test Group Policy Objects (GPOs)
 - [ ] Explore Entra security groups and role-based access control
 - [ ] Explore Microsoft Intune and device management
-- [ ] Add sanitized screenshots of the Azure and Entra configuration
 
 ## Security and Cost Notes
 
